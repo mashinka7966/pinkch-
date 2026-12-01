@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обзор возможностей</title>
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --bg-subtle: #fff5f9;
+            --border-pink: #f48fb1;
+            --border-light: #fce4ec;
+            --text-main: #2c1220;
+            --text-muted: #6e455b;
+            --accent-title: #d81b60;
+            --accent-link: #e91e63;
+            --accent-dark: #880e4f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-light);
+            padding: 18px 24px;
+            background: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent-title);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a.link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a.link:hover, .nav-links a.link.active {
+            color: var(--accent-title);
+        }
+
+        .nav-btn {
+            background-color: var(--accent-link);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-title);
+        }
+
+        .container {
+            max-width: 1040px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        .page-header {
+            padding: 56px 0 40px;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 48px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--accent-link);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 720px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-top: 3px solid var(--border-pink);
+            border-radius: 8px;
+            padding: 24px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-link);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.06);
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            color: var(--accent-dark);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .markup-section {
+            margin-bottom: 72px;
+        }
+
+        .markup-section h2 {
+            font-size: 26px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .markup-section > p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .markup-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-pink);
+            border-radius: 10px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .markup-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .markup-list li {
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .code-tag {
+            background: #ffffff;
+            border: 1px solid var(--border-pink);
+            color: var(--accent-title);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .markup-demo {
+            background: #ffffff;
+            border: 1px solid var(--border-pink);
+            border-radius: 8px;
+            padding: 18px;
+            font-family: "Trebuchet MS", Tahoma, sans-serif;
+            font-size: 14px;
+        }
+
+        .demo-ref { color: #e91e63; font-weight: bold; }
+        .demo-green { color: #558b2f; font-weight: 500; }
+        .demo-spoiler {
+            background-color: #f48fb1;
+            color: transparent;
+            padding: 1px 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .demo-spoiler:hover {
+            background-color: #ffd1e6;
+            color: #4a1533;
+        }
+
+        .bottom-cta {
+            text-align: center;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-pink);
+            border-radius: 12px;
+            padding: 40px 24px;
+            margin-bottom: 64px;
+        }
+
+        .bottom-cta h2 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .bottom-cta p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-link);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(233, 30, 99, 0.25);
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-title);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-light);
+            padding: 32px 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            background: var(--bg-subtle);
+        }
+
+        @media (max-width: 768px) {
+            .markup-box { grid-template-columns: 1fr; }
+            .nav-links a.link { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Пинкач</a>
+            <div class="nav-links">
+                <a href="index.html" class="link">Главная</a>
+                <a href="features.html" class="link active">Обзор возможностей</a>
+                <a href="http://127.0.0.1:8090/" class="nav-btn">Открыть форум</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <a href="index.html" class="back-link">← Вернуться на главную</a>
+            <h1>Обзор возможностей</h1>
+            <p>Подробное описание функционала, мультимедийных инструментов и технической архитектуры платформы.</p>
+        </div>
+
+        <section class="features-grid">
+            <div class="feature-card">
+                <h3>Тематические доски и бамп-система</h3>
+                <p>Платформа разделена на тематические доски с индивидуальными баннерами и счетчиком активности. Новые ответы автоматически поднимают треды вверх ленты, а важные обсуждения закрепляются.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Сквозной аудиоплеер</h3>
+                <p>Прикрепленные аудиозаписи (MP3, FLAC, OGG, WAV) запускаются в фиксированном нижнем плеере с перемоткой и регулировкой громкости. Воспроизведение и позиция трека сохраняются при переходе между страницами.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Поддержка изображений и видео</h3>
+                <p>Картинки в постах разворачиваются в полный размер по одному клику без перезагрузки страницы, а для видеороликов предусмотрен встроенный плеер с кнопкой масштабирования.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Светлая и ночная темы</h3>
+                <p>Переключатель в шапке мгновенно меняет оформление с дневного розового градиента на ночной сливовый неон. Выбранная тема запоминается в локальном хранилище браузера.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Публикации без регистрации</h3>
+                <p>Создавать треды и оставлять ответы можно сразу без создания учетной записи. Авторы могут указывать произвольный псевдоним или писать под стандартным именем «Аноним».</p>
+            </div>
+            <div class="feature-card">
+                <h3>Бэкенд на базе PocketBase</h3>
+                <p>Хранение тредов, постов и медиафайлов построено на легком и производительном движке PocketBase, обеспечивающем быструю загрузку страниц и стабильную работу.</p>
+            </div>
